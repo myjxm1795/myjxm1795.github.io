@@ -37,8 +37,7 @@ h2{font-size:16px;margin:16px 0 10px;color:#555}
 .bar{flex:1;height:14px;border:2px solid #333;border-radius:8px;background:#fff;overflow:hidden}
 .bar-fill-food{height:100%;width:80%;background:#f4a261;transition:width .4s}
 .bar-fill-mood{height:100%;width:70%;background:#ff7b9c;transition:width .4s}
-.bar-fill-thirst{height:100%;width:0%;background:#4da6ff;transition:width .4s}
-.room-pet-wrap{position:relative;display:flex;align-items:center;justify-content:center;width:100%;margin:10px 0}
+.bar-fill-thirst{height:100%;width:0%;background:#4da6ff;transition:width .4s}.room-pet-wrap{position:relative;display:flex;align-items:center;justify-content:center;width:100%;margin:10px 0}
 .petItBtn{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:14px;padding:8px 12px;border:2px solid #333;border-radius:20px;background:#fff;font-weight:bold}
 .petItBtn:active{background:#333;color:#fff}
 .starve-msg{font-size:12px;color:#999;margin-top:6px;min-height:18px}
@@ -72,8 +71,7 @@ h2{font-size:16px;margin:16px 0 10px;color:#555}
 .score-tip{font-size:14px;color:#555;margin:6px 0}
 </style>
 </head>
-<body>  
-  <div id="s-intro" class="screen active">
+<body><div id="s-intro" class="screen active">
   <div class="cat-wrap">
     <svg width="180" height="180" viewBox="0 0 180 180">
       <polygon points="42,62 58,20 76,62" fill="#fff" stroke="#333" stroke-width="3" stroke-linejoin="round"/>
@@ -95,6 +93,7 @@ h2{font-size:16px;margin:16px 0 10px;color:#555}
   <p class="sub">正在更新中 · 如有意咨询请找 QQ：2897044906</p>
   <div class="arrow" onclick="show('s-select')">→</div>
 </div>
+
 <div id="s-select" class="screen">
   <h1>选择你的伙伴</h1>
   <h2>MBTI</h2><div class="grid" id="mbtiGrid"></div>
@@ -108,13 +107,13 @@ h2{font-size:16px;margin:16px 0 10px;color:#555}
   </div>
   <div class="hint" id="hint"></div><div id="resultBox"></div>
   <div class="arrow" onclick="finishSelect()">→</div>
-</div>
-<div id="s-result" class="screen">
+</div><div id="s-result" class="screen">
   <div class="result-pet" id="resultSVG"></div>
   <div class="char-name" id="resultName"></div>
   <button class="btn" onclick="enterRoom()">进入屋子</button>
   <button class="btn" onclick="show('s-select')">重新选择</button>
 </div>
+
 <div id="s-room" class="screen">
   <h1>你要饲养它</h1>
   <div class="room">
@@ -148,8 +147,7 @@ h2{font-size:16px;margin:16px 0 10px;color:#555}
       <button class="small-btn red-btn" onclick="openConfirmChange()">我想换一只宠物养</button>
     </div>
   </div>
-</div>
-<div class="modal-mask" id="shopMask"><div class="modal">
+</div><div class="modal-mask" id="shopMask"><div class="modal">
   <h2>🛒 商店 · 第1层（食物/药/水）</h2>
   <div class="shop-item"><div><span class="name">🍔 汉堡包</span><span class="price">50元</span></div><button class="buy-btn" onclick="buyFood('burger')">购买</button></div>
   <div class="shop-item"><div><span class="name">🍚 米饭</span><span class="price">5元</span></div><button class="buy-btn" onclick="buyFood('rice')">购买</button></div>
@@ -164,7 +162,8 @@ h2{font-size:16px;margin:16px 0 10px;color:#555}
   <button class="small-btn" onclick="closeModal('shopMask')">关闭</button>
   <div class="modal-arrow"><button class="small-btn" onclick="openShop2()">下一层 →</button></div>
 </div></div>
-<div class="modal-mask" id="shop2Mask"<div class="modal">
+
+<div class="modal-mask" id="shop2Mask"><div class="modal">
   <h2>🛒 商店 · 第2层（玩乐/电子）</h2>
   <div class="shop-item"><div><span class="name">🎮 君死（游戏卡带）</span><span class="price">300元</span></div><button class="buy-btn" onclick="buySpecial('kimi')">购买</button></div>
   <div class="shop-item"><div><span class="name">💻 电脑</span><span class="price">50000元</span></div><button class="buy-btn" onclick="buySpecial('computer')">购买</button></div>
@@ -172,27 +171,30 @@ h2{font-size:16px;margin:16px 0 10px;color:#555}
   <button class="small-btn" onclick="closeModal('shop2Mask')">关闭</button>
   <div class="modal-arrow"><button class="small-btn" onclick="openShop3()">下一层 →</button></div>
 </div></div>
+
 <div class="modal-mask" id="shop3Mask"><div class="modal">
   <h2>🛒 商店 · 第3层（装饰/特殊）</h2>
   <div id="shop3List"></div>
   <button class="small-btn" onclick="closeModal('shop3Mask')">关闭</button>
   <div class="modal-arrow"><button class="small-btn" onclick="openShop4()">下一层 →</button></div>
 </div></div>
+
 <div class="modal-mask" id="shop4Mask"><div class="modal">
   <h2>🛒 商店 · 第4层（背景）</h2>
   <div class="shop-item"><div><span class="name">🟧 橙色背景</span><span class="price">50元</span></div><button class="buy-btn" onclick="buyBg('orange')">购买</button></div>
   <div class="shop-item"><div><span class="name">🟦 青蓝色背景</span><span class="price">50元</span></div><button class="buy-btn" onclick="buyBg('blue')">购买</button></div>
   <div class="shop-item"><div><span class="name">⬜ 白色默认背景</span><span class="price">50元</span></div><button class="buy-btn" onclick="buyBg('white')">购买</button></div>
   <button class="small-btn" onclick="closeModal('shop4Mask')">关闭</button>
-</div></div>
-<div class="modal-mask" id="feedMask"><div class="modal">
+</div></div><div class="modal-mask" id="feedMask"><div class="modal">
   <h2>🍽 选择物品使用</h2><div id="feedList"></div>
   <button class="small-btn" onclick="closeModal('feedMask')">关闭</button>
 </div></div>
+
 <div class="modal-mask" id="itemActionMask"><div class="modal">
   <h2 id="itemActionTitle">物品</h2><div id="itemActionBody"></div>
   <button class="small-btn" onclick="closeModal('itemActionMask')">关闭</button>
 </div></div>
+
 <div class="modal-mask" id="miniMask"><div class="modal">
   <h2>陪它玩</h2>
   <div id="miniMenu">
@@ -222,29 +224,32 @@ h2{font-size:16px;margin:16px 0 10px;color:#555}
   <div class="feed-msg" id="altarMsg"></div>
   <div class="timer-tip" id="altarCount"></div>
 </div></div>
+
 <div class="modal-mask" id="guideMask"><div class="modal">
   <h2 id="guideTitle">宠物资料</h2>
   <div id="guideBody" style="text-align:left;font-size:14px;line-height:1.7;"></div>
   <button class="small-btn" onclick="closeModal('guideMask')">关闭</button>
 </div></div>
+
 <div class="modal-mask" id="confirmChangeMask"><div class="modal">
   <h2>确定要换宠物吗？</h2>
   <p style="font-size:13px;color:#666;">换宠物后所有进度会重置</p>
   <button class="small-btn" onclick="confirmChange(true)">确定</button>
   <button class="small-btn" onclick="confirmChange(false)">取消</button>
 </div></div>
+
 <div class="modal-mask" id="birthdayMask"><div class="modal">
   <h2>🎂 生日快乐</h2><div style="font-size:70px;margin:10px 0;">🍰</div>
   <p>今天是你的生日</p><p style="font-size:18px;font-weight:bold;">生日快乐！</p>
   <button class="small-btn" onclick="closeModal('birthdayMask');unlockCake()">收下蛋糕</button>
 </div></div>
+
 <div class="modal-mask" id="dateMask"><div class="modal">
   <h2>调整现实日期</h2>
   <p style="font-size:13px;color:#666;">月：<input class="date-input" id="dateMonth" type="number" min="1" max="12"> 日：<input class="date-input" id="dateDay" type="number" min="1" max="31"></p>
   <button class="small-btn" onclick="applyDate()">确定</button>
   <button class="small-btn" onclick="closeModal('dateMask')">关闭</button>
-</div></div>
-<script>
+</div></div><script>
 const allMBTI=['ISTJ','ISFJ','INFJ','INTJ','ISTP','ISFP','INFP','INTP','ESTP','ESFP','ENFP','ENTP','ESTJ','ESFJ','ENFJ','ENTJ'];
 const allowedMBTI=['INTJ','INTP','ISFP'];
 let selectedMBTI='',selectedGender='',selectedMemory='',currentCharKey='';
@@ -287,16 +292,13 @@ jianbai:{'中文':'这个挺好听','术力口':'这个挺好听','韩文':'一�
 function clampMoney(){money=Math.max(0,Math.min(MAX_MONEY,money))}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
 function openModal(id){document.getElementById(id).classList.add('show')}
-function closeModal(id){document.getElementById(id).classList.remove('show')}
-```html
-function resetAll(){hunger=80;mood=70;money=1000000;thirst=0;thirstVisible=false;latiaoCount=0;sick=false;inventory={burger:0,rice:0,pickle:0,latiao:0,chicken:0,water:0,milk:0,juice:0,medicine:0,cake:0};ownedSpecials={kimi:false,computer:false,music:false};appearance={dyed:false,nosebleed:false};neckWearOwned=false;neckWearOn=false;goldfishOwned=false;goldfishOn=false;document.body.style.background='#fff';lastHungerTick=Date.now();lastMoodTick=Date.now();petCountToday=0;lastPetResetDay=Date.now();adoptStartTime=Date.now();realDateOverride=null;updateTimeUI()}
+function closeModal(id){document.getElementById(id).classList.remove('show')}function resetAll(){hunger=80;mood=70;money=1000000;thirst=0;thirstVisible=false;latiaoCount=0;sick=false;inventory={burger:0,rice:0,pickle:0,latiao:0,chicken:0,water:0,milk:0,juice:0,medicine:0,cake:0};ownedSpecials={kimi:false,computer:false,music:false};appearance={dyed:false,nosebleed:false};neckWearOwned=false;neckWearOn=false;goldfishOwned=false;goldfishOn=false;document.body.style.background='#fff';lastHungerTick=Date.now();lastMoodTick=Date.now();petCountToday=0;lastPetResetDay=Date.now();adoptStartTime=Date.now();realDateOverride=null;updateTimeUI()}
 function buildMBTIGrid(){const grid=document.getElementById('mbtiGrid');grid.innerHTML='';allMBTI.forEach(m=>{const div=document.createElement('div');div.className='mbti'+(allowedMBTI.includes(m)?' can':'');div.textContent=m;div.onclick=()=>{if(!allowedMBTI.includes(m)){document.getElementById('hint').textContent='暂且没有对应该人物';return}selectedMBTI=m;document.getElementById('hint').textContent='';document.querySelectorAll('.mbti').forEach(el=>el.classList.remove('selected'));div.classList.add('selected');checkResult()};grid.appendChild(div)})}
 function pickGender(g){if(g==='male'){document.getElementById('hint').textContent='暂且没有对应该人物';return}selectedGender=g;document.getElementById('hint').textContent='';document.getElementById('opt-male').classList.remove('selected');document.getElementById('opt-female').classList.add('selected');checkResult()}
 function pickMemory(m){selectedMemory=m;document.getElementById('hint').textContent='';document.getElementById('opt-good').classList.remove('selected');document.getElementById('opt-bad').classList.remove('selected');document.getElementById(m==='good'?'opt-good':'opt-bad').classList.add('selected');checkResult()}
 function getCharacter(){if(selectedMBTI==='INTJ'&&selectedGender==='female'&&selectedMemory==='bad')return{key:'maoyu',name:'猫雨'};if(selectedMBTI==='ISFP'&&selectedGender==='female'&&selectedMemory==='good')return{key:'kaer',name:'卡尔'};if(selectedMBTI==='INTP'&&selectedGender==='female'&&selectedMemory==='bad')return{key:'jianbai',name:'简白'};return null}
 function checkResult(){if(!selectedMBTI||!selectedGender||!selectedMemory){document.getElementById('resultBox').textContent='';return}const c=getCharacter();document.getElementById('resultBox').textContent=c?`组合成功：${c.name}`:'这个角色没有哦'}
-function finishSelect(){if(!selectedMBTI||!selectedGender||!selectedMemory){document.getElementById('hint').textContent='还没选完哦～';return}const c=getCharacter();if(!c){document.getElementById('hint').textContent='这个角色没有哦，换一组试试';return}currentCharKey=c.key;renderResult(c.key);show('s-result')}
-function getCharSVG(key,weak=false){
+function finishSelect(){if(!selectedMBTI||!selectedGender||!selectedMemory){document.getElementById('hint').textContent='还没选完哦～';return}const c=getCharacter();if(!c){document.getElementById('hint').textContent='这个角色没有哦，换一组试试';return}currentCharKey=c.key;renderResult(c.key);show('s-result')}function getCharSVG(key,weak=false){
 const isBlack=(key==='maoyu'&&appearance.dyed);const fill=isBlack?'#333':'#fff',eyeColor=isBlack?'#fff':'#333';
 const nosebleed=(key==='kaer'&&appearance.nosebleed)?'<path d="M110,82 Q108,96 110,102" stroke="#e63946" stroke-width="3" fill="none" stroke-linecap="round"/>':'';
 const goldfish=(key==='kaer'&&goldfishOwned&&goldfishOn)?'<path d="M140,140 Q152,132 160,140 Q152,148 140,140 Z" fill="#ffd700" stroke="#b8860b" stroke-width="2"/><circle cx="154" cy="138" r="1.5" fill="#333"/>':'';
@@ -311,8 +313,7 @@ const catWeak=catHead(`<line x1="67" y1="95" x2="77" y2="105" stroke="${eyeColor
 const stickBody=(head)=>`<svg width="200" height="230" viewBox="0 0 220 250">${head}${neck}${goldfish}<line x1="110" y1="113" x2="110" y2="180" stroke="#333" stroke-width="3" stroke-linecap="round"/><line x1="110" y1="130" x2="72" y2="160" stroke="#333" stroke-width="3" stroke-linecap="round"/><line x1="110" y1="130" x2="148" y2="160" stroke="#333" stroke-width="3" stroke-linecap="round"/><line x1="110" y1="180" x2="82" y2="232" stroke="#333" stroke-width="3" stroke-linecap="round"/><line x1="110" y1="180" x2="138" y2="232" stroke="#333" stroke-width="3" stroke-linecap="round"/></svg>`;
 const dizzyEyes=`<circle cx="92" cy="72" r="16" fill="#fff" stroke="#333" stroke-width="3"/><circle cx="92" cy="72" r="11" fill="none" stroke="#333" stroke-width="1.5"/><circle cx="92" cy="72" r="6" fill="none" stroke="#333" stroke-width="1.5"/><circle cx="92" cy="72" r="2" fill="#333"/><circle cx="128" cy="72" r="16" fill="#fff" stroke="#333" stroke-width="3"/><circle cx="128" cy="72" r="11" fill="none" stroke="#333" stroke-width="1.5"/><circle cx="128" cy="72" r="6" fill="none" stroke="#333" stroke-width="1.5"/><circle cx="128" cy="72" r="2" fill="#333"/><line x1="108" y1="72" x2="112" y2="72" stroke="#333" stroke-width="3"/>`;
 const dizzyNormal=stickBody(`<circle cx="110" cy="75" r="38" fill="#fff" stroke="#333" stroke-width="3"/>${dizzyEyes}<line x1="76" y1="72" x2="70" y2="68" stroke="#333" stroke-width="3" stroke-linecap="round"/><line x1="144" y1="72" x2="150" y2="68" stroke="#333" stroke-width="3" stroke-linecap="round"/>${nosebleed}<path d="M98,96 Q104,101 110,96 Q116,91 122,96" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>`);
-const dizzyWeak=stickBody(`<circle cx="110" cy="75" r="38" fill="#fff" stroke="#333" stroke-width="3"/><circle cx="92" cy="72" r="16" fill="#fff" stroke="#333" stroke-width="3"/><circle cx="128" cy="72" r="16" fill="#fff" stroke="#333" stroke-width="3"/><line x1="108" y1="72" x2="112" y2="72" stroke="#333" stroke-width="3"/><line x1="86" y1="66" x2="98" y2="78" stroke="#333" stroke-width="2.5" stroke-linecap="round"/><line x1="98" y1="66" x2="86" y2="78" stroke="#333" stroke-width="2.5" stroke-linecap="round"/><line x1="122" y1="66" x2="134" y2="78" stroke="#333" stroke-width="2.5" stroke-linecap="round"/><line x1="134" y1="66" x2="122" y2="78" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>${nosebleed}<path d="M98,96 Q104,101 110,96 Q116,91 122,96" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>`);
-  const jianbaiNormal=stickBody(`<circle cx="110" cy="75" r="38" fill="#fff" stroke="#333" stroke-width="3"/><text x="110" y="86" text-anchor="middle" font-size="22" font-weight="bold" fill="#333">简白</text>`);
+const dizzyWeak=stickBody(`<circle cx="110" cy="75" r="38" fill="#fff" stroke="#333" stroke-width="3"/><circle cx="92" cy="72" r="16" fill="#fff" stroke="#333" stroke-width="3"/><circle cx="128" cy="72" r="16" fill="#fff" stroke="#333" stroke-width="3"/><line x1="108" y1="72" x2="112" y2="72" stroke="#333" stroke-width="3"/><line x1="86" y1="66" x2="98" y2="78" stroke="#333" stroke-width="2.5" stroke-linecap="round"/><line x1="98" y1="66" x2="86" y2="78" stroke="#333" stroke-width="2.5" stroke-linecap="round"/><line x1="122" y1="66" x2="134" y2="78" stroke="#333" stroke-width="2.5" stroke-linecap="round"/><line x1="134" y1="66" x2="122" y2="78" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>${nosebleed}<path d="M98,96 Q104,101 110,96 Q116,91 122,96" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>`);const jianbaiNormal=stickBody(`<circle cx="110" cy="75" r="38" fill="#fff" stroke="#333" stroke-width="3"/><text x="110" y="86" text-anchor="middle" font-size="22" font-weight="bold" fill="#333">简白</text>`);
 const jianbaiWeak=stickBody(`<circle cx="110" cy="75" r="38" fill="#fff" stroke="#333" stroke-width="3"/><line x1="88" y1="62" x2="98" y2="72" stroke="#333" stroke-width="2.5" stroke-linecap="round"/><line x1="98" y1="62" x2="88" y2="72" stroke="#333" stroke-width="2.5" stroke-linecap="round"/><line x1="122" y1="62" x2="132" y2="72" stroke="#333" stroke-width="2.5" stroke-linecap="round"/><line x1="132" y1="62" x2="122" y2="72" stroke="#333" stroke-width="2.5" stroke-linecap="round"/><text x="110" y="96" text-anchor="middle" font-size="20" font-weight="bold" fill="#333">简白</text>`);
 if(key==='maoyu')return weak?catWeak:catNormal;if(key==='kaer')return weak?dizzyWeak:dizzyNormal;return weak?jianbaiWeak:jianbaiNormal}
 function renderResult(key){document.getElementById('resultSVG').innerHTML=getCharSVG(key,false);document.getElementById('resultName').textContent=names[key]}
@@ -321,8 +322,7 @@ function updateTimeUI(){const r=getRealDate();document.getElementById('realDate'
 function checkBirthday(){const r=getRealDate();const b=birthdays[currentCharKey];if(b&&b[0]===r.month&&b[1]===r.day)openModal('birthdayMask')}
 function unlockCake(){inventory.cake=1;document.getElementById('feedMsg').textContent='获得了一个蛋糕，可以在物品栏点击吃掉';updateItemsBar()}
 function startIdleTalk(){if(idleTimer)clearInterval(idleTimer);idleTimer=setInterval(()=>{const arr=idleLines[currentCharKey]||[];if(!arr.length)return;const line=arr[Math.floor(Math.random()*arr.length)];document.getElementById('speechBox').textContent=`「${line}」`},8000)}
-function enterRoom(){document.getElementById('roomCharName').textContent=names[currentCharKey];let speech='你好 记得每天微笑';if(currentCharKey==='maoyu')speech='你好，记得每天微笑';if(currentCharKey==='kaer')speech='你好，记得每天微笑。';document.getElementById('speechBox').textContent=`「${speech}」`;updateItemsBar();updateRoomUI();updateTimeUI();startTimer();startIdleTalk();checkBirthday();show('s-room')}
-  function updateItemsBar(){const bar=document.getElementById('itemsBar');const items=[];Object.keys(inventory).forEach(k=>{if(inventory[k]>0&&foods[k])items.push({type:'food',key:k,label:`${foods[k].name} x${inventory[k]}`})});if(ownedSpecials.kimi)items.push({type:'special',key:'kimi',label:'🎮 君死'});if(ownedSpecials.computer)items.push({type:'special',key:'computer',label:'💻 电脑'});if(ownedSpecials.music)items.push({type:'special',key:'music',label:'🎵 音乐合集'});if(neckWearOwned)items.push({type:'neck',key:'neck',label:neckWearOn?'颈饰（已戴上）':'颈饰（未戴）'});if(goldfishOwned)items.push({type:'fish',key:'fish',label:goldfishOn?'金色小鱼（已戴上）':'金色小鱼（未戴）'});if(!items.length){bar.innerHTML='拥有物品：暂无';return}bar.innerHTML='拥有物品：'+items.map(it=>`<span class="item-tag" onclick="handleItemClick('${it.type}','${it.key}')">${it.label}</span>`).join('')}
+function enterRoom(){document.getElementById('roomCharName').textContent=names[currentCharKey];let speech='你好 记得每天微笑';if(currentCharKey==='maoyu')speech='你好，记得每天微笑';if(currentCharKey==='kaer')speech='你好，记得每天微笑。';document.getElementById('speechBox').textContent=`「${speech}」`;updateItemsBar();updateRoomUI();updateTimeUI();startTimer();startIdleTalk();checkBirthday();show('s-room')}function updateItemsBar(){const bar=document.getElementById('itemsBar');const items=[];Object.keys(inventory).forEach(k=>{if(inventory[k]>0&&foods[k])items.push({type:'food',key:k,label:`${foods[k].name} x${inventory[k]}`})});if(ownedSpecials.kimi)items.push({type:'special',key:'kimi',label:'🎮 君死'});if(ownedSpecials.computer)items.push({type:'special',key:'computer',label:'💻 电脑'});if(ownedSpecials.music)items.push({type:'special',key:'music',label:'🎵 音乐合集'});if(neckWearOwned)items.push({type:'neck',key:'neck',label:neckWearOn?'颈饰（已戴上）':'颈饰（未戴）'});if(goldfishOwned)items.push({type:'fish',key:'fish',label:goldfishOn?'金色小鱼（已戴上）':'金色小鱼（未戴）'});if(!items.length){bar.innerHTML='拥有物品：暂无';return}bar.innerHTML='拥有物品：'+items.map(it=>`<span class="item-tag" onclick="handleItemClick('${it.type}','${it.key}')">${it.label}</span>`).join('')}
 function handleItemClick(type,key){
 if(type==='neck'){neckWearOn=!neckWearOn;updateItemsBar();updateRoomUI();document.getElementById('feedMsg').textContent=neckWearOn?'戴上了颈饰':'取下了颈饰';return}
 if(type==='fish'){goldfishOn=!goldfishOn;updateItemsBar();updateRoomUI();document.getElementById('feedMsg').textContent=goldfishOn?'戴上了金色小鱼':'取下了金色小鱼';return}
@@ -340,11 +340,9 @@ openModal('itemActionMask');
 }
 function playMusic(style){closeModal('itemActionMask');const react=musicReactions[currentCharKey][style];document.getElementById('speechBox').textContent=`「${names[currentCharKey]}正在听歌（${style}）：${react}」`}
 function confirmKimi(yes){closeModal('itemActionMask');if(!yes)return;if(currentCharKey==='jianbai'){mood=100;document.getElementById('speechBox').textContent='「谢谢你❤️」';}else{document.getElementById('speechBox').textContent=`「${names[currentCharKey]}正在游玩」`}updateRoomUI()}
-function eatFromBar(key){closeModal('itemActionMask');feedFood(key,true)}
-  function updateRoomUI(){clampMoney();hunger=Math.max(0,Math.min(100,hunger));mood=Math.max(0,Math.min(100,mood));thirst=Math.max(0,Math.min(20,thirst));document.getElementById('foodBar').style.width=hunger+'%';document.getElementById('foodVal').textContent=hunger+'%';document.getElementById('moodBar').style.width=mood+'%';document.getElementById('moodVal').textContent=mood;document.getElementById('moneyVal').textContent=money;document.getElementById('thirstRow').style.display=thirstVisible?'flex':'none';document.getElementById('thirstBar').style.width=(thirst/20*100)+'%';document.getElementById('thirstVal').textContent=thirst+'%';document.getElementById('fireIcon').style.display=(thirstVisible&&thirst<20)?'block':'none';const weak=(hunger<=0||mood<=0||sick);document.getElementById('roomPetSVG').innerHTML=getCharSVG(currentCharKey,weak);document.getElementById('starveMsg').textContent=weak?'我生病了，要喂药':'';const remain=HUNGER_DROP_INTERVAL-(Date.now()-lastHungerTick);const mins=Math.max(0,Math.ceil(remain/60000));document.getElementById('timerTip').textContent=`距离下一次掉饱食度还有约 ${mins} 分钟`}
+function eatFromBar(key){closeModal('itemActionMask');feedFood(key,true)}function updateRoomUI(){clampMoney();hunger=Math.max(0,Math.min(100,hunger));mood=Math.max(0,Math.min(100,mood));thirst=Math.max(0,Math.min(20,thirst));document.getElementById('foodBar').style.width=hunger+'%';document.getElementById('foodVal').textContent=hunger+'%';document.getElementById('moodBar').style.width=mood+'%';document.getElementById('moodVal').textContent=mood;document.getElementById('moneyVal').textContent=money;document.getElementById('thirstRow').style.display=thirstVisible?'flex':'none';document.getElementById('thirstBar').style.width=(thirst/20*100)+'%';document.getElementById('thirstVal').textContent=thirst+'%';document.getElementById('fireIcon').style.display=(thirstVisible&&thirst<20)?'block':'none';const weak=(hunger<=0||mood<=0||sick);document.getElementById('roomPetSVG').innerHTML=getCharSVG(currentCharKey,weak);document.getElementById('starveMsg').textContent=weak?'我生病了，要喂药':'';const remain=HUNGER_DROP_INTERVAL-(Date.now()-lastHungerTick);const mins=Math.max(0,Math.ceil(remain/60000));document.getElementById('timerTip').textContent=`距离下一次掉饱食度还有约 ${mins} 分钟`}
 function startTimer(){if(timerInterval)clearInterval(timerInterval);timerInterval=setInterval(()=>{const now=Date.now();if(now-lastHungerTick>=HUNGER_DROP_INTERVAL){hunger=Math.max(0,hunger-20);lastHungerTick=now;if(thirstVisible&&thirst<20){sick=true}}if(now-lastMoodTick>=MOOD_DROP_INTERVAL){mood=Math.max(0,mood-10);lastMoodTick=now}if(now-lastPetResetDay>=ONE_HOUR){petCountToday=0;lastPetResetDay=now}if(currentCharKey==='maoyu'&&mood>=100)mood=20;updateTimeUI();updateRoomUI()},1000)}
-function petIt(){const now=Date.now();if(now-lastPetResetDay>=ONE_HOUR){petCountToday=0;lastPetResetDay=now}if(petCountToday>=3){document.getElementById('feedMsg').textContent='今天已经摸够啦～';return}petCountToday++;mood=Math.min(100,mood+5);if(currentCharKey==='maoyu'&&mood>=100)mood=20;document.getElementById('feedMsg').textContent=`摸一摸 +5 心情（今天第 ${petCountToday}/3 次）`;updateRoomUI()}
-function openShop(){openModal('shopMask')}
+function petIt(){const now=Date.now();if(now-lastPetResetDay>=ONE_HOUR){petCountToday=0;lastPetResetDay=now}if(petCountToday>=3){document.getElementById('feedMsg').textContent='今天已经摸够啦～';return}petCountToday++;mood=Math.min(100,mood+5);if(currentCharKey==='maoyu'&&mood>=100)mood=20;document.getElementById('feedMsg').textContent=`摸一摸 +5 心情（今天第 ${petCountToday}/3 次）`;updateRoomUI()}function openShop(){openModal('shopMask')}
 function openShop2(){closeModal('shopMask');openModal('shop2Mask')}
 function openShop3(){closeModal('shop2Mask');renderShop3();openModal('shop3Mask')}
 function openShop4(){closeModal('shop3Mask');openModal('shop4Mask')}
@@ -355,10 +353,8 @@ function renderShop3(){const list=document.getElementById('shop3List');list.inne
 function buyAppearance(type,price){if(money<price){document.getElementById('feedMsg').textContent='钱不够啦！';return}money-=price;clampMoney();if(type==='dyed')appearance.dyed=!appearance.dyed;if(type==='nosebleed')appearance.nosebleed=!appearance.nosebleed;updateRoomUI();renderShop3();document.getElementById('feedMsg').textContent='操作成功！'}
 function buyNeck(){if(neckWearOwned)return;if(money<350){document.getElementById('feedMsg').textContent='钱不够啦！';return}money-=350;clampMoney();neckWearOwned=true;neckWearOn=true;updateItemsBar();updateRoomUI();renderShop3();document.getElementById('feedMsg').textContent='买下颈饰并戴上了！'}
 function buyGoldfish(){if(goldfishOwned)return;if(money<200){document.getElementById('feedMsg').textContent='钱不够啦！';return}money-=200;clampMoney();goldfishOwned=true;goldfishOn=true;updateItemsBar();updateRoomUI();renderShop3();document.getElementById('feedMsg').textContent='买下金色小鱼并戴上了！'}
-function buyBg(color){if(money<50){document.getElementById('feedMsg').textContent='钱不够啦！';return}money-=50;clampMoney();document.body.style.background=bgColors[color];updateRoomUI();if(favBg[currentCharKey]===color){mood=Math.min(100,mood+10);document.getElementById('feedMsg').textContent='哇，这个好漂亮，超级感谢你'}else{mood=Math.max(0,mood-5);document.getElementById('feedMsg').textContent='我好像不是很喜欢这个颜色。'}if(currentCharKey==='maoyu'&&mood>=100)mood=20;updateRoomUI()}
-function openFeed(){const list=document.getElementById('feedList');list.innerHTML='';Object.keys(foods).forEach(type=>{if(inventory[type]<=0)return;const f=foods[type];const div=document.createElement('div');div.className='shop-item';div.innerHTML=`<div><span class="name">${f.name}</span><span class="price">库存：${inventory[type]}</span></div><button class="buy-btn" onclick="feedFood('${type}')">使用</button>`;list.appendChild(div)});if(!list.innerHTML)list.innerHTML='<p style="color:#999;">背包里没有可用的东西</p>';openModal('feedMask')}
-function feedFood(type,fromBar=false){if(inventory[type]<=0){document.getElementById('feedMsg').textContent='这个物品没有库存啦，先去买吧～';return}const f=foods[type];if(type==='medicine'){inventory.medicine--;sick=false;mood=Math.min(100,mood+5);document.getElementById('feedMsg').textContent='喂了药，病好了！';if(currentCharKey==='maoyu'&&mood>=100)mood=20;updateItemsBar();updateRoomUI();if(!fromBar)closeModal('feedMask');return}if(['water','milk','juice'].includes(type)){inventory[type]--;if(thirstVisible){thirst=Math.min(20,thirst+f.thirst);if(type==='juice')hunger=Math.min(100,hunger+2);if(thirst>=20){thirstVisible=false;thirst=0;sick=false;document.getElementById('feedMsg').textContent='喝饱了水，不辣了！'}else document.getElementById('feedMsg').textContent=`喝了${f.name}，饥渴度 +${f.thirst}%`}else document.getElementById('feedMsg').textContent='现在不渴，喝了也没效果';updateItemsBar();updateRoomUI();if(!fromBar)closeModal('feedMask');return}if(currentCharKey==='maoyu'&&type==='rice'&&inventory.pickle<=0){inventory.rice--;mood=Math.max(0,mood-5);document.getElementById('feedMsg').textContent='他貌似不喜欢吃呢，请换一个吧';updateItemsBar();updateRoomUI();if(!fromBar)closeModal('feedMask');return}inventory[type]--;if(type==='latiao'){latiaoCount++;hunger=Math.min(100,hunger+5);if(currentCharKey==='maoyu'){mood=Math.max(0,mood-20);document.getElementById('feedMsg').textContent='辣的我不能吃呀！'}else if(currentCharKey==='kaer'){mood=Math.min(100,mood+10);document.getElementById('feedMsg').textContent='吃了辣条，心情+10'}else{mood=Math.min(100,mood+1);document.getElementById('feedMsg').textContent='吃了辣条，心情+1'}if(latiaoCount>=10){hunger=Math.max(0,hunger-5);thirstVisible=true;thirst=0;document.getElementById('feedMsg').textContent='请你赶快去商店买水';latiaoCount=0}}else if(type==='burger'){hunger=Math.min(100,hunger+20);if(currentCharKey==='maoyu'||currentCharKey==='jianbai')mood=Math.min(100,mood+25);else mood=Math.min(100,mood+10);document.getElementById('feedMsg').textContent=`${f.name} 喂食成功！`}else if(type==='cake'){hunger=100;if(currentCharKey==='maoyu')mood=90;else mood=100;document.getElementById('feedMsg').textContent='吃了蛋糕，状态大幅恢复！'}else if(type==='chicken'){hunger=Math.min(100,hunger+40);mood=Math.min(100,mood+5);document.getElementById('feedMsg').textContent='吃了鸡腿，饱食度+40%'}else{hunger=Math.min(100,hunger+(f.hunger||0));mood=Math.min(100,mood+(f.mood||0));document.getElementById('feedMsg').textContent=`${f.name} 使用成功！`}if(currentCharKey==='maoyu'&&mood>=100)mood=20;updateItemsBar();updateRoomUI();if(!fromBar)closeModal('feedMask')}
- function openMiniGame(){document.getElementById('miniMenu').style.display='block';document.getElementById('miniPlay').style.display='none';document.getElementById('miniScore').textContent='';openModal('miniMask')}
+function buyBg(color){if(money<50){document.getElementById('feedMsg').textContent='钱不够啦！';return}money-=50;clampMoney();document.body.style.background=bgColors[color];updateRoomUI();if(favBg[currentCharKey]===color){mood=Math.min(100,mood+10);document.getElementById('feedMsg').textContent='哇，这个好漂亮，超级感谢你'}else{mood=Math.max(0,mood-5);document.getElementById('feedMsg').textContent='我好像不是很喜欢这个颜色。'}if(currentCharKey==='maoyu'&&mood>=100)mood=20;updateRoomUI()}function openFeed(){const list=document.getElementById('feedList');list.innerHTML='';Object.keys(foods).forEach(type=>{if(inventory[type]<=0)return;const f=foods[type];const div=document.createElement('div');div.className='shop-item';div.innerHTML=`<div><span class="name">${f.name}</span><span class="price">库存：${inventory[type]}</span></div><button class="buy-btn" onclick="feedFood('${type}')">使用</button>`;list.appendChild(div)});if(!list.innerHTML)list.innerHTML='<p style="color:#999;">背包里没有可用的东西</p>';openModal('feedMask')}
+function feedFood(type,fromBar=false){if(inventory[type]<=0){document.getElementById('feedMsg').textContent='这个物品没有库存啦，先去买吧～';return}const f=foods[type];if(type==='medicine'){inventory.medicine--;sick=false;mood=Math.min(100,mood+5);document.getElementById('feedMsg').textContent='喂了药，病好了！';if(currentCharKey==='maoyu'&&mood>=100)mood=20;updateItemsBar();updateRoomUI();if(!fromBar)closeModal('feedMask');return}if(['water','milk','juice'].includes(type)){inventory[type]--;if(thirstVisible){thirst=Math.min(20,thirst+f.thirst);if(type==='juice')hunger=Math.min(100,hunger+2);if(thirst>=20){thirstVisible=false;thirst=0;sick=false;document.getElementById('feedMsg').textContent='喝饱了水，不辣了！'}else document.getElementById('feedMsg').textContent=`喝了${f.name}，饥渴度 +${f.thirst}%`}else document.getElementById('feedMsg').textContent='现在不渴，喝了也没效果';updateItemsBar();updateRoomUI();if(!fromBar)closeModal('feedMask');return}if(currentCharKey==='maoyu'&&type==='rice'&&inventory.pickle<=0){inventory.rice--;mood=Math.max(0,mood-5);document.getElementById('feedMsg').textContent='他貌似不喜欢吃呢，请换一个吧';updateItemsBar();updateRoomUI();if(!fromBar)closeModal('feedMask');return}inventory[type]--;if(type==='latiao'){latiaoCount++;hunger=Math.min(100,hunger+5);if(currentCharKey==='maoyu'){mood=Math.max(0,mood-20);document.getElementById('feedMsg').textContent='辣的我不能吃呀！'}else if(currentCharKey==='kaer'){mood=Math.min(100,mood+10);document.getElementById('feedMsg').textContent='吃了辣条，心情+10'}else{mood=Math.min(100,mood+1);document.getElementById('feedMsg').textContent='吃了辣条，心情+1'}if(latiaoCount>=10){hunger=Math.max(0,hunger-5);thirstVisible=true;thirst=0;document.getElementById('feedMsg').textContent='请你赶快去商店买水';latiaoCount=0}}else if(type==='burger'){hunger=Math.min(100,hunger+20);if(currentCharKey==='maoyu'||currentCharKey==='jianbai')mood=Math.min(100,mood+25);else mood=Math.min(100,mood+10);document.getElementById('feedMsg').textContent=`${f.name} 喂食成功！`}else if(type==='cake'){hunger=100;if(currentCharKey==='maoyu')mood=90;else mood=100;document.getElementById('feedMsg').textContent='吃了蛋糕，状态大幅恢复！'}else if(type==='chicken'){hunger=Math.min(100,hunger+40);mood=Math.min(100,mood+5);document.getElementById('feedMsg').textContent='吃了鸡腿，饱食度+40%'}else{hunger=Math.min(100,hunger+(f.hunger||0));mood=Math.min(100,mood+(f.mood||0));document.getElementById('feedMsg').textContent=`${f.name} 使用成功！`}if(currentCharKey==='maoyu'&&mood>=100)mood=20;updateItemsBar();updateRoomUI();if(!fromBar)closeModal('feedMask')}function openMiniGame(){document.getElementById('miniMenu').style.display='block';document.getElementById('miniPlay').style.display='none';document.getElementById('miniScore').textContent='';openModal('miniMask')}
 let miniTimer=null,miniScore=0,miniType='';
 function startMini(type){
 miniType=type;miniScore=0;document.getElementById('miniMenu').style.display='none';document.getElementById('miniPlay').style.display='block';
@@ -385,8 +381,7 @@ if(timeLeft<=0){clearInterval(miniTimer);endMini()}
 }
 function endMini(){const area=document.getElementById('miniArea');area.innerHTML='';let add=0;if(miniType==='catch'||miniType==='tap'){add=Math.min(10,Math.floor(miniScore/2))}mood=Math.min(100,mood+add);if(currentCharKey==='maoyu'&&mood>=100)mood=20;document.getElementById('miniScore').textContent=`结束！得分 ${miniScore}，心情 +${add}`;document.getElementById('rpsArea').style.display='none';updateRoomUI()}
 function rps(choice){const arr=['rock','scissors','paper'];const cpu=arr[Math.floor(Math.random()*3)];let res='';if(choice===cpu){mood=Math.min(100,mood+2);res='平局 +2心情'}else if((choice==='rock'&&cpu==='scissors')||(choice==='scissors'&&cpu==='paper')||(choice==='paper'&&cpu==='rock')){mood=Math.min(100,mood+10);res='你赢了 +10心情'}else{mood=Math.max(0,mood-5);res='你输了 -5心情'}if(currentCharKey==='maoyu'&&mood>=100)mood=20;document.getElementById('rpsResult').textContent=`你出${choice==='rock'?'石头':choice==='scissors'?'剪刀':'布'}，对方出${cpu==='rock'?'石头':cpu==='scissors'?'剪刀':'布'}：${res}`;updateRoomUI()}
-function closeMini(){if(miniTimer)clearInterval(miniTimer);closeModal('miniMask')} 
-function openGuide(){const intro='以下都是个人由我判断的大概性格与习惯，如有误差请告诉我，我改一下。';const data={maoyu:{name:'猫雨',text:'mmmmmmmmm是一个绝对的完美主义，然后没有什么好介绍的了，啦啦啦啦啦啦啦【这个开发者又疯了】特别不喜欢吃白米饭，如果白米饭不配任何东西，他吃不了，不能吃辣的！！！'},kaer:{name:'卡尔',text:'喜欢毛茸茸，喜欢淡蓝的天空和水塘，有点懒，特别喜欢吃超讨葱钻。说话感觉很细节吧，或者说它是语音输入，标点和句号都带上了。'},jianbai:{name:'简白',text:'是一个比较安静的人，很喜欢吃塔斯汀的汉堡，画画真的很好看耶，记性有点差，喜欢君死游戏，喜欢嗑飒真，说话喜欢把标点改成空格。'}};const d=data[currentCharKey];document.getElementById('guideBody').innerHTML=`<p style="color:#4da6ff;font-weight:bold;">${intro}</p><p style="color:#4da6ff;font-weight:bold;">${d.name}</p><p>${d.text}</p>`;openModal('guideMask')}
+function closeMini(){if(miniTimer)clearInterval(miniTimer);closeModal('miniMask')}function openGuide(){const intro='以下都是个人由我判断的大概性格与习惯，如有误差请告诉我，我改一下。';const data={maoyu:{name:'猫雨',text:'mmmmmmmmm是一个绝对的完美主义，然后没有什么好介绍的了，啦啦啦啦啦啦啦【这个开发者又疯了】特别不喜欢吃白米饭，如果白米饭不配任何东西，他吃不了，不能吃辣的！！！'},kaer:{name:'卡尔',text:'喜欢毛茸茸，喜欢淡蓝的天空和水塘，有点懒，特别喜欢吃超讨葱钻。说话感觉很细节吧，或者说它是语音输入，标点和句号都带上了。'},jianbai:{name:'简白',text:'是一个比较安静的人，很喜欢吃塔斯汀的汉堡，画画真的很好看耶，记性有点差，喜欢君死游戏，喜欢嗑飒真，说话喜欢把标点改成空格。'}};const d=data[currentCharKey];document.getElementById('guideBody').innerHTML=`<p style="color:#4da6ff;font-weight:bold;">${intro}</p><p style="color:#4da6ff;font-weight:bold;">${d.name}</p><p>${d.text}</p>`;openModal('guideMask')}
 function openConfirmChange(){openModal('confirmChangeMask')}
 function confirmChange(yes){closeModal('confirmChangeMask');if(yes){resetAll();show('s-select')}}
 function openDateModal(){const r=getRealDate();document.getElementById('dateMonth').value=r.month;document.getElementById('dateDay').value=r.day;openModal('dateMask')}
